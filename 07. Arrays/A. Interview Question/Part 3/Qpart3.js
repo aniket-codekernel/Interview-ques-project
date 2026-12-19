@@ -1,0 +1,138 @@
+//1. Two Sum: return the indexes of two numbers that add up to a target.
+let a = [1,2,3,4,5,6,7,8,9]
+//console.log(a)
+
+let target = 10
+let alin = a.length
+let found = false
+
+for (let i = 0; i < alin; i++) {
+    let num = a[i]
+    console.log(num)
+    
+    for (let b = i + 1; b < alin; b++) {
+        let num2 = a[b]
+        let sum = num + num2
+        if (sum === target) {
+            console.log(`this is index no: ${i} and ${b} and this is number ${num} and ${num2}`)
+            found = true
+            break;
+        }  
+            
+    }
+
+    if (found) {
+        break
+    }else{
+        continue
+    }
+}
+
+//============================================================================================================
+
+//2. Move all zeros to the end while keeping the order of the others.
+let b = [1,0,2,0,3,0,4,0,5,0,]
+console.log(b)
+
+let blen = b.length
+//console.log(blen)
+
+for (let i = 0; i < blen; i++) {
+    let num = b[i]
+    if (num === 0) {
+        for (let x = i + 1; x < blen; x++) {
+            let num2 = b[x]
+            b[i]=b[x] 
+            b[x]=num
+            console.log(b)
+            break
+        }
+    }else{
+        continue
+    }
+
+    if (i === 9) {
+        i=0
+    }else{
+        continue
+    }
+
+    if(b[5] === 0 & b[6]===0 & b[7]===0 & b[8]===0 & b[9] === 0){
+        break
+    }else{
+        continue
+    }
+
+
+}
+console.log(b)
+
+//=============================================================================================================================================
+
+//3. Rotate an array by k positions (left and right). What does this mean
+let a = [1, 2, 3, 4, 5];
+
+let k = 2;
+let len = a.length;
+
+k = k % len;
+
+for (let i = 0; i < k; i++) {
+    let last = a.pop();
+    a.unshift(last);
+}
+
+console.log(a); // [4, 5, 1, 2, 3]
+
+//===========================================================================================================================================================
+
+//3. Flatten a nested array (one level, then any depth).
+let arr = [1, [2, 3], [4, [5, 6]], 7]
+let newarr =[]
+let arrlen = arr.length
+console.log(arr)
+
+for (let i = 0; i < arrlen; i++) {
+    let num = arr[i]
+    let typeofnum = typeof num
+    let arrayisarray=Array.isArray(num)
+
+    if (typeofnum == "number" && Array.isArray(num)=== false) {
+        newarr.push(num)
+    }else if(typeofnum == "object" && Array.isArray(num) === true){
+        let firstnum = arr[i]
+        let firstnumlen = firstnum.length
+        for (let a = 0; a < firstnumlen; a++) {
+            let secnum = arr[i][a]
+            let secnumtypeof = typeof secnum
+            let arrayisarrarsec = Array.isArray(secnum)
+            if (secnumtypeof == "number" && Array.isArray(secnum) === false) {
+                newarr.push(secnum)
+            } else if(secnumtypeof == "object" && Array.isArray(secnum) === true){
+                let thirdnum = arr[i][a]
+                let thirdnumlen = thirdnum.length
+
+                for (let x = 0; x < thirdnumlen; x++) {
+                    let forthnum = arr[i][a][x]
+                    let forthnumtypeof = typeof forthnum
+                    let forthnumarrayisarray = Array.isArray(forthnum)
+
+                    if (forthnumtypeof == "number" && Array.isArray(forthnum) === false) {
+                        newarr.push(forthnum)
+                    }else{
+                        continue
+                    }
+                }
+            }           
+        }
+
+        
+
+
+    }
+}
+console.log(newarr)
+
+
+
+
