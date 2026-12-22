@@ -153,49 +153,71 @@
 //================================================================================================================================================================================
 
 //6. Find the intersection and union of two arrays.
-let arr1 = [1, 2, 3, 4, 5];
-let arr2 = [3, 4, 5, 6, 7];
-let commonelement = []
+// let arr1 = [1, 2, 3, 4, 5];
+// let arr2 = [3, 4, 5, 6, 7];
+// let commonelement = []
 
 
 
 
-let arr1len = arr1.length
-let arr2len = arr2.length
+// let arr1len = arr1.length
+// let arr2len = arr2.length
 
-for (let i = 0; i < arr1len; i++) {
-    let num = arr1[i]
+// for (let i = 0; i < arr1len; i++) {
+//     let num = arr1[i]
 
-    for (let x = 0; x < arr2len; x++) {
-        let newnum = arr2[x]
+//     for (let x = 0; x < arr2len; x++) {
+//         let newnum = arr2[x]
 
-        if (num === newnum) {
-            commonelement.push(num)
-        }
-        else{
-            continue
-        }
-    }
-}
-console.log("This is about a common element:",commonelement)
-
-
-
-let union = arr1.concat(arr2)
-let unionlen = union.length
-let unionarr = [...arr1]
+//         if (num === newnum) {
+//             commonelement.push(num)
+//         }
+//         else{
+//             continue
+//         }
+//     }
+// }
+// console.log("This is about a common element:",commonelement)
 
 
-for (let y = 0; y < unionlen; y++) {
-    let num = union[y]
+
+// let union = arr1.concat(arr2)
+// let unionlen = union.length
+// let unionarr = [...arr1]
+
+
+// for (let y = 0; y < unionlen; y++) {
+//     let num = union[y]
     
-    if (unionarr.includes(num)) {
-        continue
+//     if (unionarr.includes(num)) {
+//         continue
+//     }else{
+//         unionarr.push(num)
+//     }
+// }
+// console.log("This is a union arr:",unionarr)
+
+//==================================================================================================================================================
+
+//7. Find the missing number in an array containing 1 to n.
+
+let misnum = [1,2,3,5,6,7]
+console.log(misnum)
+let findnum = 1
+let misnumlen = misnum.length
+
+for (let i = 0; i < misnumlen; i++) {
+    let num = misnum[i]
+
+    if (num === findnum) {
+        findnum = findnum + 1
     }else{
-        unionarr.push(num)
+        console.log("This is a number that is missing:",findnum)
+        misnum.splice(i,0,findnum)
+        console.log(misnum)
+        break
     }
 }
-console.log("This is a union arr:",unionarr)
 
 
 
