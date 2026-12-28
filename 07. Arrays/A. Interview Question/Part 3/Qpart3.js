@@ -246,57 +246,78 @@
 //Desnding Order => Largest to smallest [5,4,3,2,1]
 
 
-let students = [
-    { name: "Rahul", age: 25 },
-    { name: "Amit", age: 18 },
-    { name: "Sahil", age: 22 },
-    { name: "John", age: 20 }
-];
-//console.log(students)
+// let students = [
+//     { name: "Rahul", age: 25 },
+//     { name: "Amit", age: 18 },
+//     { name: "Sahil", age: 22 },
+//     { name: "John", age: 20 }
+// ];
+// //console.log(students)
 
-let sortstudents = []
-sortstudents.length = sortstudents.length + students.length
+// let sortstudents = []
+// sortstudents.length = sortstudents.length + students.length
 
-let studentslen = students.length - 1
+// let studentslen = students.length - 1
 
-/*
-let students = [
-    { name: "Rahul", age: 25 },
-    { name: "Amit", age: 18 },
-    { name: "Sahil", age: 22 },
-    { name: "John", age: 20 }
-];
-*/
-let add = 0
-let indexvalue = 0
-let check = +Infinity
-let i = 0
-while (i <= studentslen) {
-    let num = students[i]
-    let objvalue = num.age
+// /*
+// let students = [
+//     { name: "Rahul", age: 25 },
+//     { name: "Amit", age: 18 },
+//     { name: "Sahil", age: 22 },
+//     { name: "John", age: 20 }
+// ];
+// */
+// let add = 0
+// let indexvalue = 0
+// let check = +Infinity
+// let i = 0
+// while (i <= studentslen) {
+//     let num = students[i]
+//     let objvalue = num.age
 
-    if (objvalue < check) {
-        check = objvalue
-        indexvalue = i
-    }
+//     if (objvalue < check) {
+//         check = objvalue
+//         indexvalue = i
+//     }
 
-    if (studentslen == i && students.length > 0) {
-        sortstudents[add] = students[indexvalue]
-        students.splice(indexvalue,1)
-        studentslen = students.length - 1
-        check = +Infinity
-        add++
-        i = - 1
+//     if (studentslen == i && students.length > 0) {
+//         sortstudents[add] = students[indexvalue]
+//         students.splice(indexvalue,1)
+//         studentslen = students.length - 1
+//         check = +Infinity
+//         add++
+//         i = - 1
 
-    }
-    i++
-}
+//     }
+//     i++
+// }
 
-console.log("This is a sortstudent:",sortstudents)
+// console.log("This is a sortstudent:",sortstudents)
 
 //====================================================================================================================================
 
+//10.Find all pairs in an array whose sum equals a given number.
+let arr = [2, 4, 3, 5, 7, 8, 1]
+console.log(arr)
+let target = 9
 
+
+
+
+for (let i = 0; i < arr.length; i++) {
+    let num = arr[i]
+
+    for (let x = i+1; x < arr.length; x++) {
+        let xnum=arr[x]
+
+        let add = num + xnum
+
+        if (add === target) {
+            let vakue = [num,xnum]
+            console.log("This is a pair that give sume equal to target:",vakue)
+        }
+    }
+}
 
 
 
