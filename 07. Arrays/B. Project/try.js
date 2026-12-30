@@ -1,6 +1,7 @@
 let value = prompt("Euac")
 console.log(value)
-console.log(typeof value)
+let num = Number(value)
+console.log(Number.isNaN(num))
 
 if(value == ""){
     console.log("dvsda")
